@@ -1,0 +1,66 @@
+---
+import { GITHUB } from '../../site.config.mjs';
+import InstallTabs from '../components/InstallTabs.astro';
+import Terminal from '../components/Terminal.astro';
+import releases from '../data/releases.json';
+import Product from '../layouts/Product.astro';
+import results from '../samples/tui-results.ans?raw';
+
+const keys = [
+  { keys: ['Enter'], action: 'Start the scan' },
+  { keys: ['↑', '↓'], action: 'Move between hosts' },
+  { keys: ['t'], action: 'Switch between the table, the map, and both' },
+  { keys: ['e'], action: 'Save the results as JSON' },
+  { keys: ['q'], action: 'Stop, or go back to start a new scan' },
+  { keys: ['Esc'], action: 'Stop the scan, or leave' },
+  { keys: ['Ctrl+C'], action: 'Leave at any time' },
+];
+---
+<Product
+  title="catnet-tui: interactive network scanner for the terminal"
+  description="Watch a network scan live, browse the hosts it finds, and see a map of the network, all from the keyboard."
+  heading="Explore a network from the keyboard"
+  status={`Alpha, version ${releases.tui.version}. The interface may still change between releases.`}
+  repository={`${GITHUB}/tui`}
+  action={{ label: 'Install catnet-tui', href: '#install' }}
+>
+  <Fragment slot="lead">
+    <code>catnet-tui</code> is the interactive version of CatNet. Type a range, watch the hosts come
+    in, and look around without leaving the terminal, even on a server you reached over SSH.
+  </Fragment>
+  <Terminal slot="picture" output={results} label="catnet-tui showing a table of five hosts above a map of the network" />
+
+  <section class="band">
+    <div class="wrap split">
+      <div class="stack">
+        <h2>Seven keys to learn</h2>
+        <p class="soft">The bottom line always shows the ones that work on the current screen.</p>
+        <a href="/docs/tui/">Terminal UI guide</a>
+      </div>
+      <div class="table">
+        <table>
+          <thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead>
+          <tbody>
+            {keys.map(({ keys, action }) => (
+              <tr><td class="keys">{keys.map((key) => <kbd>{key}</kbd>)}</td><td>{action}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band mist" id="install">
+    <div class="wrap split">
+      <div class="stack">
+        <h2>Install catnet-tui</h2>
+        <p class="soft">It installs on its own. You do not need the command line program first.</p>
+      </div>
+      <div class="stack"><div class="wide"><InstallTabs tool="tui" /></div><a href="/install/#terminal-ui">All downloads and checksums</a></div>
+    </div>
+  </section>
+</Product>
+<style>
+  .keys { white-space: nowrap; }
+  .keys kbd + kbd { margin-left: 6px; }
+</style>

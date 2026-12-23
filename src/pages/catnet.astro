@@ -1,0 +1,73 @@
+---
+import { GITHUB } from '../../site.config.mjs';
+import InstallTabs from '../components/InstallTabs.astro';
+import Terminal from '../components/Terminal.astro';
+import releases from '../data/releases.json';
+import Product from '../layouts/Product.astro';
+import host from '../samples/scan-host.json?raw';
+import table from '../samples/scan-table.txt?raw';
+---
+<Product
+  title="catnet: network scanner for the command line"
+  description="Scan a network from the command line and get live hosts, open ports, hostnames, and MAC addresses as a table, JSON, CSV, or XML."
+  heading="Scan a network with one command"
+  status={`Version ${releases.catnet.version} for Linux, macOS, and Windows, on x86-64 and ARM64.`}
+  repository={`${GITHUB}/catnet`}
+  action={{ label: 'Install catnet', href: '/install/' }}
+>
+  <Fragment slot="lead">
+    <code>catnet</code> is the main CatNet program. Give it an address range and it lists who
+    answered, with their open ports. With no range, it scans the network you are on.
+  </Fragment>
+  <Terminal slot="picture" command="catnet scan 192.168.10.0/27 --quiet | grep ALIVE | sort -V" output={table} label="catnet listing five live hosts" />
+
+  <section class="band">
+    <div class="wrap split">
+      <div class="stack">
+        <h2>What you can tell it to scan</h2>
+        <p class="soft">Combine targets with commas or spaces. A single range can hold up to 65,536 addresses.</p>
+        <a href="/docs/cli/">Full command reference</a>
+      </div>
+      <div class="table">
+        <table>
+          <thead><tr><th scope="col">Target</th><th scope="col">Scans</th></tr></thead>
+          <tbody>
+            <tr><td><code>192.168.1.10</code></td><td>One address</td></tr>
+            <tr><td><code>192.168.1.0/24</code></td><td>A network in CIDR notation</td></tr>
+            <tr><td><code>192.168.1.10-50</code></td><td>A range of addresses</td></tr>
+            <tr><td><code>auto</code></td><td>The networks your computer is connected to</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band mist">
+    <div class="wrap split flip">
+      <div class="stack">
+        <h2>Structured results</h2>
+        <p class="soft">
+          JSON output follows a versioned schema, so your scripts can check what they are reading.
+          Saved scans convert to CSV and XML without scanning again.
+        </p>
+        <ul class="facts">
+          <li><strong>Private by default.</strong> On Linux and macOS, only you can read the result files.</li>
+          <li><strong>Safe in spreadsheets.</strong> The CSV export neutralizes values that a spreadsheet would run as formulas.</li>
+          <li><strong>No telemetry.</strong> CatNet contacts only the targets you give it and your DNS server.</li>
+        </ul>
+        <a href="/docs/output/">Output formats and fields</a>
+      </div>
+      <Terminal command="catnet scan 192.168.10.20 --format json --quiet" output={host} label="JSON result for one host" />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div class="stack">
+        <h2>Install catnet</h2>
+        <p class="soft">One file, no runtime to install. On Linux and macOS it uses the system's own <code>ping</code> command.</p>
+      </div>
+      <div class="stack"><div class="wide"><InstallTabs tool="catnet" /></div><a href="/install/">All downloads and checksums</a></div>
+    </div>
+  </section>
+</Product>

@@ -1,0 +1,32 @@
+---
+import { ansiToHtml } from '../lib/ansi.mjs';
+
+interface Props {
+  /** The command that produced the output. */
+  command?: string;
+  /** Terminal output, with or without color codes. */
+  output?: string;
+  /** What the figure shows, for people who cannot see it. */
+  label: string;
+}
+const { command, output, label } = Astro.props;
+---
+<pre class="terminal" tabindex="0" role="region" aria-label={label}><code>{command && <span class="command">{command.split('\n').map((line) => <span class="line">{line + '\n'}</span>)}</span>}{output && <span set:html={ansiToHtml(output.replace(/^\n+|\s+$/g, ''))} />}</code></pre>
+<style>
+  .terminal {
+    margin: 0;
+    padding: clamp(18px, 2.4vw, 28px);
+    overflow-x: auto;
+    border-radius: 10px;
+    background: #0b0f1a;
+    box-shadow: inset 0 0 0 1px var(--navy-line);
+    color: #c5c6c7;
+    font-size: clamp(0.8125rem, 0.75rem + 0.2vw, 0.9375rem);
+    line-height: 1.6;
+  }
+  code { font-size: inherit; }
+  .command { display: block; color: #fff; }
+  .command:not(:last-child) { margin-bottom: 14px; }
+  .line { display: block; }
+  .line:first-child::before { content: '$ '; color: var(--cyan); }
+</style>

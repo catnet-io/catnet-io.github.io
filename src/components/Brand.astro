@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import lynx from '../assets/lynx.webp';
+---
+<a class="brand" href="/"><Image src={lynx} alt="" width={64} loading="eager" /><span>CatNet</span></a>
+<style>
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    color: #fff;
+    font-family: var(--sans);
+    font-size: 1.3rem;
+    font-weight: 720;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  img { width: 32px; height: auto; }
+</style>

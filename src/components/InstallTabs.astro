@@ -1,0 +1,25 @@
+---
+import { installCommands } from '../lib/install.mjs';
+import Command from './Command.astro';
+import Tabs from './Tabs.astro';
+
+interface Props {
+  tool: 'catnet' | 'tui';
+}
+const { tool } = Astro.props;
+const commands = installCommands(tool);
+const ways = [
+  { system: 'linux', title: 'Linux' },
+  { system: 'macos', title: 'Homebrew' },
+  { system: 'windows', title: 'Scoop on Windows' },
+  { system: 'go', title: 'Go' },
+] as const;
+---
+<Tabs label="Ways to install">
+  {ways.map(({ system, title }) => (
+    <section id={`${tool}-${system}`} data-title={title}>
+      <h3>{title}</h3>
+      <Command code={commands[system]} />
+    </section>
+  ))}
+</Tabs>

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "2.0.0",
+  "startTime": "2026-12-23T17:46:32.778867187Z",
+  "endTime": "2026-12-23T17:46:33.781603389Z",
+  "total": 1,
+  "alive": 1,
+  "devices": [
+    {
+      "ip": "192.168.10.20",
+      "isAlive": true,
+      "hostname": "web-01.lab",
+      "mac": "02-42-AC-10-00-14",
+      "os": "Unknown",
+      "osFamily": "unknown",
+      "deviceType": "unknown",
+      "openPorts": [
+        22,
+        80,
+        443
+      ]
+    }
+  ]
+}

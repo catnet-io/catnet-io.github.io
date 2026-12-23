@@ -1,0 +1,5 @@
+{"ip":"192.168.10.1","hostname":"gateway.lab","openPorts":[80,443]}
+{"ip":"192.168.10.12","hostname":"nas.lab","openPorts":[22,139,445]}
+{"ip":"192.168.10.20","hostname":"web-01.lab","openPorts":[22,80,443]}
+{"ip":"192.168.10.21","hostname":"db-01.lab","openPorts":[22]}
+{"ip":"192.168.10.30","hostname":"printer.lab","openPorts":[80]}

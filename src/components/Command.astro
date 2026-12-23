@@ -1,0 +1,57 @@
+---
+interface Props {
+  code: string;
+}
+const { code } = Astro.props;
+---
+<copy-command>
+  <pre tabindex="0"><code>{code}</code></pre>
+  <button type="button" hidden>Copy</button>
+</copy-command>
+<script>
+  class CopyCommand extends HTMLElement {
+    connectedCallback() {
+      const button = this.querySelector('button');
+      const code = this.querySelector('code')?.textContent ?? '';
+      if (!button || !navigator.clipboard) return;
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(code);
+          button.textContent = 'Copied';
+        } catch {
+          button.textContent = 'Select the text';
+        }
+        setTimeout(() => (button.textContent = 'Copy'), 2000);
+      });
+    }
+  }
+  customElements.define('copy-command', CopyCommand);
+</script>
+<style>
+  copy-command {
+    display: flex;
+    align-items: stretch;
+    border-radius: 10px;
+    background: #0b0f1a;
+    box-shadow: inset 0 0 0 1px var(--navy-line);
+    color: #edf5fb;
+  }
+  pre { flex: 1; padding: 16px 18px; overflow-x: auto; font-size: 0.9375rem; line-height: 1.65; }
+  code { font-size: inherit; }
+  button {
+    flex: none;
+    align-self: flex-start;
+    min-width: 72px;
+    min-height: 44px;
+    margin: 6px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--navy-raised);
+    color: #edf5fb;
+    font: 600 0.9375rem var(--sans);
+    cursor: pointer;
+  }
+  button[hidden] { display: none; }
+  button:hover { background: var(--navy-line); }
+</style>

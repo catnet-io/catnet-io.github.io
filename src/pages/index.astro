@@ -1,0 +1,170 @@
+---
+import { Image } from 'astro:assets';
+import { GITHUB } from '../../site.config.mjs';
+import appScreen from '../assets/app-scanner.webp';
+import lynx from '../assets/lynx.webp';
+import InstallTabs from '../components/InstallTabs.astro';
+import Tabs from '../components/Tabs.astro';
+import Terminal from '../components/Terminal.astro';
+import releases from '../data/releases.json';
+import Page from '../layouts/Page.astro';
+import csv from '../samples/scan-csv.txt?raw';
+import jq from '../samples/scan-jq.txt?raw';
+import table from '../samples/scan-table.txt?raw';
+import tui from '../samples/tui-results.ans?raw';
+
+const exitCodes = [
+  ['0', 'The scan finished.'],
+  ['1', 'A target or a flag is wrong.'],
+  ['2', 'The scan or the export failed.'],
+  ['130', 'Someone interrupted it.'],
+];
+
+const outputs = [
+  {
+    id: 'output-table',
+    title: 'Table',
+    command: 'catnet scan 192.168.10.0/27 --quiet | grep ALIVE | sort -V',
+    output: table,
+  },
+  {
+    id: 'output-json',
+    title: 'JSON with jq',
+    command:
+      "catnet scan 192.168.10.0/27 --format json --quiet \\\n    | jq -c '.devices[] | select(.isAlive) | {ip, hostname, openPorts}' | sort -V",
+    output: jq,
+  },
+  {
+    id: 'output-csv',
+    title: 'CSV',
+    command:
+      'catnet scan 192.168.10.0/27 --format json --quiet -o scan.json\n  catnet export scan.json --format csv -o scan.csv\n  grep Alive scan.csv | sort -V',
+    output: csv,
+  },
+];
+
+const pipeline = `catnet scan 192.168.10.0/27 --format json --quiet -o scan.json
+  jq -r '.devices[] | select(.isAlive) | .ip' scan.json | sort > found.txt
+  comm -13 <(sort known-hosts.txt) found.txt`;
+---
+<Page
+  title="CatNet: open source network scanner"
+  description="Find live hosts, open ports, hostnames, and MAC addresses on your network. CatNet is an open source scanner for Linux, macOS, and Windows."
+>
+  <section class="night hero">
+    <div class="wrap">
+      <div class="stack">
+        <h1>See what is on your network</h1>
+        <p class="lead">
+          CatNet finds live hosts and shows their open ports, hostnames, and MAC addresses. It is one
+          small open source program for Linux, macOS, and Windows, and it runs without administrator
+          rights.
+        </p>
+        <div class="actions">
+          <a class="button" href="/install/">Install CatNet {releases.catnet.version}</a>
+          <a href="/docs/">Read the docs</a>
+          <a href={`${GITHUB}/catnet`}>Source on GitHub</a>
+        </div>
+      </div>
+      <Image class="lynx" src={lynx} alt="The CatNet lynx, drawn as a network of connected points" widths={[420, 640, 819]} sizes="(min-width: 900px) 44vw, 70vw" loading="eager" fetchpriority="high" />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap stack">
+      <h2>One scan, in the format you need</h2>
+      <p class="lead">Read it in the terminal, filter it with jq, or open it in a spreadsheet.</p>
+      <div class="wide">
+        <Tabs label="Output formats">
+          {outputs.map(({ id, title, command, output }) => (
+            <section id={id} data-title={title}>
+              <h3>{title}</h3>
+              <Terminal command={command} output={output} label={`${title} output of a scan`} />
+            </section>
+          ))}
+        </Tabs>
+      </div>
+      <p class="soft">Real output from CatNet 0.6.0 on a small test network. MAC addresses appear for hosts on your own subnet.</p>
+    </div>
+  </section>
+
+  <section class="band mist">
+    <div class="wrap interfaces">
+      <h2>Work the way you prefer</h2>
+      <article class="stack">
+        <div class="stack intro">
+          <h3>Stay in the terminal</h3>
+          <p class="soft">
+            <code>catnet-tui</code> runs the scan as you watch, then lets you walk through the hosts
+            and a map of the network from the keyboard. It works over SSH. The project is in alpha.
+          </p>
+          <a href="/tui/">See the terminal UI</a>
+        </div>
+        <div class="wide"><Terminal output={tui} label="catnet-tui showing five hosts and a network map" /></div>
+      </article>
+      <article class="split flip">
+        <div class="stack">
+          <h3>Use a desktop window</h3>
+          <p class="soft">
+            The desktop app detects your network, scans it, and exports the results without a
+            command. The next version adds a history of scans and shows what changed between two of
+            them.
+          </p>
+          <a href="/app/">See the desktop app</a>
+        </div>
+        <Image src={appScreen} alt="CatNet desktop app listing five hosts with their ports and MAC addresses" widths={[640, 1100, 1920]} sizes="(min-width: 900px) 56vw, 92vw" class="shot" />
+      </article>
+    </div>
+  </section>
+
+  <section class="night band">
+    <div class="wrap split">
+      <div class="stack">
+        <h2>Made to be scripted</h2>
+        <p class="soft">
+          Results go to standard output and progress goes to standard error, so pipes stay clean.
+          Every way a scan can end has its own exit code.
+        </p>
+        <dl class="codes">
+          {exitCodes.map(([code, meaning]) => <div><dt>{code}</dt><dd>{meaning}</dd></div>)}
+        </dl>
+      </div>
+      <figure class="stack">
+        <figcaption><h3>List hosts that are not in your inventory</h3></figcaption>
+        <div class="wide"><Terminal command={pipeline} output="192.168.10.21" label="A script that prints one unknown host" /></div>
+        <a href="/docs/recipes/">More recipes</a>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div class="stack">
+        <h2>Install it now</h2>
+        <p class="soft">
+          CatNet has not reached 1.0, so commands can still change between minor versions. The
+          <a href="/docs/limitations/">known limitations</a> page lists what it cannot do yet.
+        </p>
+        <p class="soft">Scan only networks you own or are <a href="/docs/responsible-use/">authorized to test</a>.</p>
+      </div>
+      <div class="stack"><div class="wide"><InstallTabs tool="catnet" /></div><a href="/install/">All downloads and checksums</a></div>
+    </div>
+  </section>
+</Page>
+<style>
+  .hero { overflow: clip; }
+  .hero .wrap { display: grid; gap: 24px; padding-block: 40px 0; }
+  .hero .stack { gap: 28px; padding-bottom: 8px; }
+  .lynx { justify-self: center; width: min(78%, 420px); margin-bottom: -48px; }
+  @media (min-width: 900px) {
+    .hero .wrap { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; padding-top: 24px; }
+    .hero .stack { padding-block: 72px 96px; }
+    .lynx { width: 100%; max-width: 540px; margin-bottom: -72px; }
+  }
+  .interfaces { display: grid; gap: clamp(48px, 7vw, 96px); }
+  .intro { gap: 12px; }
+  .shot { border-radius: 10px; }
+  .codes { display: grid; gap: 10px; justify-self: stretch; }
+  .codes div { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: baseline; }
+  .codes dt { font: 700 1.5rem/1.2 var(--mono); color: var(--cyan); }
+</style>

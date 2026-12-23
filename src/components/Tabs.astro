@@ -1,0 +1,86 @@
+---
+/**
+ * Wraps sections that have an `id` and a `data-title` and start with an `h3`. Without JavaScript
+ * every section is visible under its heading. The script turns the headings into tabs.
+ */
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+<site-tabs data-label={label}><slot /></site-tabs>
+<script>
+  class SiteTabs extends HTMLElement {
+    connectedCallback() {
+      const panels = [...this.querySelectorAll<HTMLElement>(':scope > section')];
+      const list = document.createElement('div');
+      list.role = 'tablist';
+      list.ariaLabel = this.dataset.label ?? null;
+
+      const buttons = panels.map((panel) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.role = 'tab';
+        button.id = `${panel.id}-tab`;
+        button.textContent = panel.dataset.title ?? '';
+        button.setAttribute('aria-controls', panel.id);
+        panel.role = 'tabpanel';
+        panel.setAttribute('aria-labelledby', button.id);
+        panel.querySelector('h3')?.remove();
+        return button;
+      });
+
+      const select = (index: number) => {
+        panels.forEach((panel, i) => (panel.hidden = i !== index));
+        buttons.forEach((button, i) => {
+          button.ariaSelected = String(i === index);
+          button.tabIndex = i === index ? 0 : -1;
+        });
+      };
+
+      list.append(...buttons);
+      list.addEventListener('click', (event) => {
+        const index = buttons.indexOf(event.target as HTMLButtonElement);
+        if (index >= 0) select(index);
+      });
+      list.addEventListener('keydown', (event) => {
+        const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+        if (!step) return;
+        const current = buttons.indexOf(event.target as HTMLButtonElement);
+        const next = (current + step + buttons.length) % buttons.length;
+        select(next);
+        buttons[next]?.focus();
+      });
+
+      this.prepend(list);
+      this.classList.add('ready');
+      select(this.preferredPanel(panels));
+    }
+
+    /** Opens the tab for the visitor's system when a panel is made for it. */
+    private preferredPanel(panels: HTMLElement[]) {
+      const agent = navigator.userAgent;
+      const system = /Windows/.test(agent) ? 'windows' : /Mac OS/.test(agent) ? 'macos' : 'linux';
+      return Math.max(0, panels.findIndex((panel) => panel.id.endsWith(system)));
+    }
+  }
+  customElements.define('site-tabs', SiteTabs);
+</script>
+<style is:global>
+  site-tabs { display: grid; gap: 28px; }
+  site-tabs.ready { gap: 16px; }
+  site-tabs h3 { margin-bottom: 12px; }
+  site-tabs [role='tablist'] { display: flex; overflow-x: auto; gap: 4px 24px; border-bottom: 1px solid var(--line); }
+  site-tabs [role='tab'] {
+    flex: none;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink-soft);
+    font: 600 1rem var(--sans);
+    cursor: pointer;
+  }
+  site-tabs [role='tab'][aria-selected='true'] { color: var(--ink); box-shadow: inset 0 -3px var(--link); }
+  site-tabs [role='tab']:focus-visible { outline-offset: -3px; }
+</style>

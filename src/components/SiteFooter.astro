@@ -1,0 +1,32 @@
+---
+import { footerColumns } from '../lib/navigation.mjs';
+import Brand from './Brand.astro';
+---
+<footer class="night">
+  <div class="wrap">
+    <div class="about">
+      <Brand />
+      <p>Open source under the MIT license. Scan only networks you are authorized to test.</p>
+    </div>
+    {footerColumns.map(({ title, links }) => (
+      <nav aria-label={title}>
+        <h2>{title}</h2>
+        <ul>{links.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}</ul>
+      </nav>
+    ))}
+  </div>
+</footer>
+<style>
+  footer { border-top: 1px solid var(--navy-line); }
+  .wrap { display: grid; gap: 36px 48px; padding-block: 56px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about { grid-column: 1 / -1; }
+  .about p { color: var(--on-navy-soft); margin-top: 10px; max-width: 34ch; }
+  h2 { font-size: 1rem; letter-spacing: 0; margin-bottom: 8px; }
+  ul { list-style: none; padding: 0; }
+  li a { display: inline-block; padding-block: 5px; color: var(--on-navy-soft); text-decoration: none; }
+  li a:hover { color: #fff; text-decoration: underline; }
+  @media (min-width: 900px) {
+    .wrap { grid-template-columns: 2fr 1fr 1fr 1fr; }
+    .about { grid-column: auto; }
+  }
+</style>

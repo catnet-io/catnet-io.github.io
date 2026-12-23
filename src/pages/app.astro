@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import { GITHUB } from '../../site.config.mjs';
+import screen from '../assets/app-scanner.webp';
+import Product from '../layouts/Product.astro';
+---
+<Product
+  title="CatNet desktop: network scanner in a window"
+  description="Scan your network from a desktop window: detect the network, list hosts with open ports and MAC addresses, and export the results."
+  heading="Scan your network from a window"
+  status="Version 0.5.0, in maintenance while work focuses on the command line."
+  repository={`${GITHUB}/app`}
+  action={{ label: 'Downloads on GitHub', href: `${GITHUB}/app/releases` }}
+>
+  <Fragment slot="lead">
+    The desktop app uses the same engine as the command line. It detects the network you are on, lists
+    hosts as they answer, and exports the results.
+  </Fragment>
+  <figure slot="picture">
+    <Image src={screen} alt="CatNet desktop app after a scan: five hosts with status, name, address, open ports, and MAC address" widths={[640, 1200, 1920]} sizes="(min-width: 1200px) 1200px, 92vw" loading="eager" />
+    <figcaption class="soft">The next version, showing results from a test network.</figcaption>
+  </figure>
+
+  <section class="band">
+    <div class="wrap versions">
+      <div class="stack">
+        <h2>What it does today</h2>
+        <ul class="facts">
+          <li><strong>Finds your network.</strong> One button fills in the range you are connected to.</li>
+          <li><strong>Shows hosts as they answer.</strong> Sort them by name, address, ports, or MAC address.</li>
+          <li><strong>Exports JSON and CSV.</strong> Choose where to save the file.</li>
+        </ul>
+      </div>
+      <div class="stack">
+        <h2>Coming in the next version</h2>
+        <ul class="facts">
+          <li><strong>History.</strong> Each scan is kept on your computer.</li>
+          <li><strong>Comparison.</strong> See which hosts are new, gone, or have different ports since a past scan.</li>
+          <li><strong>Host details.</strong> Ping a host, look up its name, or check common ports from its panel.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band mist">
+    <div class="wrap split">
+      <h2>Before you download</h2>
+      <div class="stack">
+        <p>
+          Version 0.5.0 has files for Windows (<code>catnet-windows.exe</code>) and Linux
+          (<code>catnet-linux</code>). They are not signed and have no published checksums.
+        </p>
+        <p>
+          There is no installable macOS version yet. On a Mac, use the
+          <a href="/catnet/">command line</a> or the <a href="/tui/">terminal UI</a>.
+          <a href={`${GITHUB}/app/issues/131`}>Follow the packaging fix</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</Product>
+<style>
+  .versions { display: grid; gap: 48px clamp(32px, 5vw, 72px); }
+  @media (min-width: 900px) { .versions { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  figure { display: grid; gap: 14px; }
+  figure img { width: 100%; border-radius: 10px; }
+</style>

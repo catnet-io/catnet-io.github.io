@@ -1,0 +1,13 @@
+/* Colors come from the lynx: cyan on the left of the drawing, violet on the right, on night navy. */
+:root {
+  --navy: #0b1524;
+  --navy-raised: #14233b;
+  --navy-line: #263a58;
+  --cyan: #40e8e0;
+  --violet: #b184ff;
+  --on-navy: #edf5fb;
+  --on-navy-soft: #a9bbd0;
+
+  --sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --mono: 'JetBrains Mono Variable', ui-monospace, Consolas, monospace;
+}

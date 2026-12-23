@@ -1,0 +1,54 @@
+:root {
+  --sl-font: var(--sans);
+  --sl-font-mono: var(--mono);
+  --sl-nav-height: 4rem;
+  --sl-text-h1: 2.4rem;
+  --sl-text-h2: 1.65rem;
+  --sl-text-h3: 1.25rem;
+  --sl-line-height: 1.65;
+  --sl-color-accent-low: #10363f;
+  --sl-color-accent: #23b9b4;
+  --sl-color-accent-high: #6ff0ea;
+  --sl-color-white: #ffffff;
+  --sl-color-gray-1: #e6eef6;
+  --sl-color-gray-2: #c1cedd;
+  --sl-color-gray-3: #93a6bd;
+  --sl-color-gray-4: #4c617d;
+  --sl-color-gray-5: #263a58;
+  --sl-color-gray-6: #14233b;
+  --sl-color-black: #0e1a2c;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #d3f3f2;
+  --sl-color-accent: #0a6670;
+  --sl-color-accent-high: #08434b;
+  --sl-color-white: #0f1b2d;
+  --sl-color-gray-1: #1c2b41;
+  --sl-color-gray-2: #2f4058;
+  --sl-color-gray-3: #52657d;
+  --sl-color-gray-4: #8494a8;
+  --sl-color-gray-5: #c5d3dc;
+  --sl-color-gray-6: #e3eef0;
+  --sl-color-gray-7: #f1f7f8;
+  --sl-color-black: #ffffff;
+}
+.sl-markdown-content :is(h1, h2, h3) { letter-spacing: -0.02em; }
+code { font-variant-ligatures: none; }
+
+/* The header is always navy, so its controls use the dark palette in both themes. */
+.page > header.header {
+  --sl-color-white: #ffffff;
+  --sl-color-text: #a9bbd0;
+  --sl-color-text-accent: #40e8e0;
+  --sl-color-gray-1: #edf5fb;
+  --sl-color-gray-2: #c1cedd;
+  --sl-color-gray-3: #a9bbd0;
+  --sl-color-gray-4: #4c617d;
+  --sl-color-gray-5: #263a58;
+  --sl-color-gray-6: #14233b;
+  --sl-color-black: #0b1524;
+  background-color: var(--navy);
+  color: #edf5fb;
+}
+
+.sl-markdown-content td code { overflow-wrap: anywhere; }

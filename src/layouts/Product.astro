@@ -1,0 +1,38 @@
+---
+import Page from './Page.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  /** Shown beside the main button, such as the version or the maturity of the project. */
+  status: string;
+  repository: string;
+  action: { label: string; href: string };
+}
+const { title, description, heading, status, repository, action } = Astro.props;
+---
+<Page title={title} description={description}>
+  <section class="night product">
+    <div class="wrap">
+      <div class="top">
+        <h1>{heading}</h1>
+        <div class="stack">
+          <p class="lead"><slot name="lead" /></p>
+          <div class="actions">
+            <a class="button" href={action.href}>{action.label}</a>
+            <a href={repository}>Source on GitHub</a>
+          </div>
+          <p class="soft">{status}</p>
+        </div>
+      </div>
+      <slot name="picture" />
+    </div>
+  </section>
+  <slot />
+</Page>
+<style>
+  .product .wrap { display: grid; gap: clamp(36px, 5vw, 64px); padding-block: clamp(40px, 6vw, 80px); }
+  .top { display: grid; gap: 28px clamp(32px, 5vw, 72px); }
+  @media (min-width: 900px) { .top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+</style>

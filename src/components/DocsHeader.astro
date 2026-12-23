@@ -1,0 +1,27 @@
+---
+import Search from 'virtual:starlight/components/Search';
+import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
+import { mainLinks } from '../lib/navigation.mjs';
+import Brand from './Brand.astro';
+---
+<div class="bar">
+  <Brand />
+  <nav aria-label="Site">
+    {mainLinks.map(({ label, href }) => (
+      <a href={href} aria-current={href === '/docs/' ? 'true' : undefined}>{label}</a>
+    ))}
+  </nav>
+  <div class="search print:hidden"><Search /></div>
+  <div class="theme print:hidden"><ThemeSelect /></div>
+</div>
+<style>
+  .bar { display: flex; align-items: center; gap: 16px 24px; height: 100%; }
+  nav { display: none; gap: 24px; margin-left: 16px; }
+  nav a { color: #a9bbd0; font-weight: 550; text-decoration: none; white-space: nowrap; padding-block: 8px; }
+  nav a:hover, nav a[aria-current] { color: #fff; }
+  nav a[aria-current] { box-shadow: inset 0 -2px var(--cyan); }
+  .search { margin-left: auto; }
+  .theme { display: none; }
+  @media (min-width: 50rem) { .theme { display: block; } }
+  @media (min-width: 72rem) { nav { display: flex; } }
+</style>

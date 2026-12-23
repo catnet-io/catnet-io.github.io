@@ -1,0 +1,10 @@
+---
+import '@fontsource-variable/hanken-grotesk/index.css';
+import '@fontsource-variable/jetbrains-mono/index.css';
+import Default from '@astrojs/starlight/components/Head.astro';
+
+const preview = new URL('/social.png', Astro.site);
+---
+<Default />
+<meta property="og:image" content={preview} />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />

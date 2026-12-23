@@ -1,0 +1,5 @@
+192.168.10.1,gateway.lab,02-42-AC-10-00-01,Alive,Unknown,unknown,,80;443
+192.168.10.12,nas.lab,02-42-AC-10-00-0C,Alive,Unknown,unknown,,22;139;445
+192.168.10.20,web-01.lab,02-42-AC-10-00-14,Alive,Unknown,unknown,,22;80;443
+192.168.10.21,db-01.lab,02-42-AC-10-00-15,Alive,Unknown,unknown,,22
+192.168.10.30,printer.lab,02-42-AC-10-00-1E,Alive,Unknown,unknown,,80

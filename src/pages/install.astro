@@ -1,0 +1,72 @@
+---
+import { GITHUB } from '../../site.config.mjs';
+import InstallTabs from '../components/InstallTabs.astro';
+import releases from '../data/releases.json';
+import Page from '../layouts/Page.astro';
+
+const systems = { linux: 'Linux', macos: 'macOS', windows: 'Windows' } as Record<string, string>;
+const processors = { x86_64: 'x86-64 (Intel, AMD)', arm64: 'ARM64' } as Record<string, string>;
+const tools = [
+  { id: 'command-line', name: 'catnet', about: 'The command line program. Start here.', tool: 'catnet' as const },
+  { id: 'terminal-ui', name: 'catnet-tui', about: 'The interactive terminal UI, in alpha.', tool: 'tui' as const },
+];
+const date = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+---
+<Page
+  title="Install CatNet"
+  description="Install the CatNet command line or terminal UI with Homebrew, Scoop, Go, or a verified download for Linux, macOS, and Windows."
+>
+  <section class="night head">
+    <div class="wrap stack">
+      <h1>Install CatNet</h1>
+      <p class="lead">
+        Choose the command line, the terminal UI, or both. Looking for the
+        <a href="/app/">desktop app</a>?
+      </p>
+    </div>
+  </section>
+  {tools.map(({ id, name, about, tool }, index) => {
+    const release = releases[tool];
+    return (
+      <section class:list={['band', { mist: index % 2 === 1 }]} id={id}>
+        <div class="wrap stack">
+          <h2>{name} {release.version}</h2>
+          <p class="soft">{about} Released on {date(release.date)}. <a href={release.url}>Release notes</a></p>
+          <div class="wide"><InstallTabs tool={tool} /></div>
+          <h3>Downloads</h3>
+          <ul class="downloads wide">
+            {release.files.map((file) => (
+              <li>
+                <a href={file.url}>{systems[file.os]}, {processors[file.arch]}</a>
+                <code>{file.sha256}</code>
+              </li>
+            ))}
+          </ul>
+          <p class="soft">The code under each link is the SHA-256 checksum of the file.</p>
+        </div>
+      </section>
+    );
+  })}
+  <section class="band">
+    <div class="wrap split">
+      <h2>If your system blocks it</h2>
+      <div class="stack">
+        <p>
+          The programs are not signed yet, so macOS or Windows may refuse to open a file you
+          downloaded. Compare its checksum with the one on this page before you allow it.
+        </p>
+        <a href="/docs/install/">Step-by-step installation guide</a>
+        <a href={`${GITHUB}/catnet/issues/111`}>Follow the work on signing</a>
+      </div>
+    </div>
+  </section>
+</Page>
+<style>
+  .head .wrap { padding-block: clamp(40px, 6vw, 72px); }
+  .downloads { list-style: none; padding: 0; display: grid; gap: 0 48px; }
+  .downloads li { display: grid; gap: 4px; padding-block: 14px; border-top: 1px solid var(--line); }
+  .downloads a { font-weight: 650; justify-self: start; }
+  .downloads code { color: var(--ink-soft); font-size: 0.8125rem; overflow-wrap: anywhere; }
+  @media (min-width: 900px) { .downloads { grid-template-columns: 1fr 1fr; } }
+</style>

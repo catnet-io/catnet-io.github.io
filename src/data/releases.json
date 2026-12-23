@@ -1,0 +1,100 @@
+{
+  "catnet": {
+    "version": "0.6.0",
+    "date": "2026-07-25",
+    "url": "https://github.com/catnet-io/catnet/releases/tag/v0.6.0",
+    "files": [
+      {
+        "name": "catnet_Linux_arm64.tar.gz",
+        "url": "https://github.com/catnet-io/catnet/releases/download/v0.6.0/catnet_Linux_arm64.tar.gz",
+        "os": "linux",
+        "arch": "arm64",
+        "sha256": "2adf8e6950987031c10126f9be75712bd76ed26f5565602f1642224f896bb3e3"
+      },
+      {
+        "name": "catnet_Linux_x86_64.tar.gz",
+        "url": "https://github.com/catnet-io/catnet/releases/download/v0.6.0/catnet_Linux_x86_64.tar.gz",
+        "os": "linux",
+        "arch": "x86_64",
+        "sha256": "99525f117f1064c7bdc8cef9aa82b4d42b8bdcdc8bba42d8a2b11e4d91cd60e4"
+      },
+      {
+        "name": "catnet_Darwin_arm64.tar.gz",
+        "url": "https://github.com/catnet-io/catnet/releases/download/v0.6.0/catnet_Darwin_arm64.tar.gz",
+        "os": "macos",
+        "arch": "arm64",
+        "sha256": "e4ea168c2636102329ae54f894d5cafb43c76afdc0f6a5ffbab6e622652a8ea5"
+      },
+      {
+        "name": "catnet_Darwin_x86_64.tar.gz",
+        "url": "https://github.com/catnet-io/catnet/releases/download/v0.6.0/catnet_Darwin_x86_64.tar.gz",
+        "os": "macos",
+        "arch": "x86_64",
+        "sha256": "dcbc3dac404609c37ba7b584a92dc73836d298dd612d26f31696bc4900d63618"
+      },
+      {
+        "name": "catnet_Windows_arm64.zip",
+        "url": "https://github.com/catnet-io/catnet/releases/download/v0.6.0/catnet_Windows_arm64.zip",
+        "os": "windows",
+        "arch": "arm64",
+        "sha256": "7eeac5b5d510c0322435113047664cfb8e249343fb26176885c98ccaff0ca2fe"
+      },
+      {
+        "name": "catnet_Windows_x86_64.zip",
+        "url": "https://github.com/catnet-io/catnet/releases/download/v0.6.0/catnet_Windows_x86_64.zip",
+        "os": "windows",
+        "arch": "x86_64",
+        "sha256": "06e9b0378259feaaa7115572080472ee1f21f21e124130a5ffd959dc9aa15554"
+      }
+    ]
+  },
+  "tui": {
+    "version": "0.2.0",
+    "date": "2026-07-27",
+    "url": "https://github.com/catnet-io/tui/releases/tag/v0.2.0",
+    "files": [
+      {
+        "name": "catnet-tui_0.2.0_linux_arm64.tar.gz",
+        "url": "https://github.com/catnet-io/tui/releases/download/v0.2.0/catnet-tui_0.2.0_linux_arm64.tar.gz",
+        "os": "linux",
+        "arch": "arm64",
+        "sha256": "4470f3bff2c8e0b67fa757d212831dee32afdfb6263cd9fb865c2f47d7589198"
+      },
+      {
+        "name": "catnet-tui_0.2.0_linux_amd64.tar.gz",
+        "url": "https://github.com/catnet-io/tui/releases/download/v0.2.0/catnet-tui_0.2.0_linux_amd64.tar.gz",
+        "os": "linux",
+        "arch": "x86_64",
+        "sha256": "cd75e080614e54f03581445417843a312fd477288c10b111f8288b303b786fd5"
+      },
+      {
+        "name": "catnet-tui_0.2.0_darwin_arm64.tar.gz",
+        "url": "https://github.com/catnet-io/tui/releases/download/v0.2.0/catnet-tui_0.2.0_darwin_arm64.tar.gz",
+        "os": "macos",
+        "arch": "arm64",
+        "sha256": "af45dc6c8eb35d66587bacc34d2dd4a7f14f99ca21ff222d584eca9cd1e3740a"
+      },
+      {
+        "name": "catnet-tui_0.2.0_darwin_amd64.tar.gz",
+        "url": "https://github.com/catnet-io/tui/releases/download/v0.2.0/catnet-tui_0.2.0_darwin_amd64.tar.gz",
+        "os": "macos",
+        "arch": "x86_64",
+        "sha256": "9013038aad3948cd2c9b5329b35b68ffb32e4ed28154eaa620b15220b19a66b6"
+      },
+      {
+        "name": "catnet-tui_0.2.0_windows_arm64.zip",
+        "url": "https://github.com/catnet-io/tui/releases/download/v0.2.0/catnet-tui_0.2.0_windows_arm64.zip",
+        "os": "windows",
+        "arch": "arm64",
+        "sha256": "44a457402d157ed2118d467e54c6ce6e3c6e99161c885fcf3b23c7363d61d3a4"
+      },
+      {
+        "name": "catnet-tui_0.2.0_windows_amd64.zip",
+        "url": "https://github.com/catnet-io/tui/releases/download/v0.2.0/catnet-tui_0.2.0_windows_amd64.zip",
+        "os": "windows",
+        "arch": "x86_64",
+        "sha256": "95457bc528d3bdd1033f175bc6d4dedbee90b6668cbc648a097c14ec3aba3c5b"
+      }
+    ]
+  }
+}

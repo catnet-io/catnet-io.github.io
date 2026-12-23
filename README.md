@@ -1,5 +1,10 @@
 # CatNet website
 
+[![CI](https://github.com/catnet-io/catnet-io.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/catnet-io/catnet-io.github.io/actions/workflows/ci.yml)
+[![Deploy](https://github.com/catnet-io/catnet-io.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/catnet-io/catnet-io.github.io/actions/workflows/deploy.yml)
+
+**<https://catnet-io.github.io/>**
+
 The single website of [CatNet](https://github.com/catnet-io): product pages, documentation, and
 downloads. It replaces the separate sites of `catnet` and `tui`.
 
@@ -26,6 +31,9 @@ npm run test:site   # checks the built site: links, files, titles, security poli
 | `src/data/releases.json` | Versions, downloads, and checksums |
 | `src/styles/tokens.css` | Brand colors and typefaces |
 | `site.config.mjs` | Public address of the site |
+
+Changes go through a pull request to `main`. See the
+[contributing guide](https://github.com/catnet-io/.github/blob/develop/CONTRIBUTING.md).
 
 ## Content rules
 
@@ -74,4 +82,4 @@ old sites there until Pages is turned off in the `catnet` and `tui` repositories
 
 ## License
 
-MIT
+[MIT](LICENSE)

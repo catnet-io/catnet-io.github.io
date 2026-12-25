@@ -6,6 +6,8 @@ import releases from '../data/releases.json';
 import Product from '../layouts/Product.astro';
 import host from '../samples/scan-host.json?raw';
 import table from '../samples/scan-table.txt?raw';
+
+const { candidate } = releases.catnet;
 ---
 <Product
   title="catnet: network scanner for the command line"
@@ -65,6 +67,9 @@ import table from '../samples/scan-table.txt?raw';
     <div class="wrap split">
       <div class="stack">
         <h2>Install catnet</h2>
+        {candidate && (
+          <p class="soft">Version {candidate.version} is ready for testing. <a href="/install/#testing">Try it</a></p>
+        )}
         <p class="soft">One file, no runtime to install. On Linux and macOS it uses the system's own <code>ping</code> command.</p>
       </div>
       <div class="stack"><div class="wide"><InstallTabs tool="catnet" /></div><a href="/install/">All downloads and checksums</a></div>

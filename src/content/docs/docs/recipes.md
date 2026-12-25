@@ -69,4 +69,4 @@ timeout --signal=INT 60 catnet scan 10.0.0.0/20 --quiet
 ```
 
 An interrupted JSON scan saves nothing in this version, so use the table format if you need the partial
-results.
+results. Version 0.7.0, [now in testing](/docs/install/#test-the-next-version), keeps them in JSON too.

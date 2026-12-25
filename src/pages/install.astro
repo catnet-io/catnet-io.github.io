@@ -1,15 +1,17 @@
 ---
 import { GITHUB } from '../../site.config.mjs';
+import Command from '../components/Command.astro';
+import Downloads from '../components/Downloads.astro';
 import InstallTabs from '../components/InstallTabs.astro';
 import releases from '../data/releases.json';
 import Page from '../layouts/Page.astro';
+import { candidateCommand } from '../lib/install.mjs';
 
-const systems = { linux: 'Linux', macos: 'macOS', windows: 'Windows' } as Record<string, string>;
-const processors = { x86_64: 'x86-64 (Intel, AMD)', arm64: 'ARM64' } as Record<string, string>;
 const tools = [
   { id: 'command-line', name: 'catnet', about: 'The command line program. Start here.', tool: 'catnet' as const },
   { id: 'terminal-ui', name: 'catnet-tui', about: 'The interactive terminal UI, in alpha.', tool: 'tui' as const },
 ];
+const { candidate } = releases.catnet;
 const date = (iso: string) =>
   new Date(iso).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 ---
@@ -35,20 +37,29 @@ const date = (iso: string) =>
           <p class="soft">{about} Released on {date(release.date)}. <a href={release.url}>Release notes</a></p>
           <div class="wide"><InstallTabs tool={tool} /></div>
           <h3>Downloads</h3>
-          <ul class="downloads wide">
-            {release.files.map((file) => (
-              <li>
-                <a href={file.url}>{systems[file.os]}, {processors[file.arch]}</a>
-                <code>{file.sha256}</code>
-              </li>
-            ))}
-          </ul>
-          <p class="soft">The code under each link is the SHA-256 checksum of the file.</p>
+          <Downloads files={release.files} />
         </div>
       </section>
     );
   })}
-  <section class="band">
+  {candidate && (
+    <section class="band" id="testing">
+      <div class="wrap stack">
+        <h2>Test catnet {candidate.version}</h2>
+        <p class="soft">
+          A release candidate for the next version, released on {date(candidate.date)}. Use it to try what
+          is new, and keep {releases.catnet.version} for work you depend on. Homebrew and Scoop do not
+          have it. <a href={candidate.url}>Release notes</a>
+        </p>
+        <h3>With Go</h3>
+        <div class="wide"><Command code={candidateCommand(candidate.version)} /></div>
+        <h3>Downloads</h3>
+        <Downloads files={candidate.files} />
+        <p><a href={`${GITHUB}/catnet/issues/new`}>Report a problem</a></p>
+      </div>
+    </section>
+  )}
+  <section class:list={['band', { mist: candidate }]}>
     <div class="wrap split">
       <h2>If your system blocks it</h2>
       <div class="stack">
@@ -64,9 +75,4 @@ const date = (iso: string) =>
 </Page>
 <style>
   .head .wrap { padding-block: clamp(40px, 6vw, 72px); }
-  .downloads { list-style: none; padding: 0; display: grid; gap: 0 48px; }
-  .downloads li { display: grid; gap: 4px; padding-block: 14px; border-top: 1px solid var(--line); }
-  .downloads a { font-weight: 650; justify-self: start; }
-  .downloads code { color: var(--ink-soft); font-size: 0.8125rem; overflow-wrap: anywhere; }
-  @media (min-width: 900px) { .downloads { grid-template-columns: 1fr 1fr; } }
 </style>

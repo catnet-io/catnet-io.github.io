@@ -72,6 +72,15 @@ Prints the version of the program and of the engine. `--short` prints only the p
 Prints a completion script for `bash`, `zsh`, `fish`, or `powershell`. See
 [Shell completion](/docs/install/#shell-completion).
 
+## Coming in 0.7.0
+
+You can [test these changes](/docs/install/#test-the-next-version) in the release candidate:
+
+- `scan --skip-discovery` checks the ports of every target, even if it does not seem to be up.
+- `scan --output` also saves the table format, and `export` writes to standard output without `--output`.
+- An interrupted JSON scan writes the hosts found so far, with `"incomplete": true`.
+- Invalid ports, thread counts, and timeouts stop the command with exit code `1`.
+
 ## Exit codes
 
 | Code | Meaning |

@@ -5,9 +5,11 @@ import Tabs from './Tabs.astro';
 
 interface Props {
   tool: 'catnet' | 'tui';
+  channel?: 'stable' | 'beta';
 }
-const { tool } = Astro.props;
-const commands = installCommands(tool);
+const { tool, channel = 'stable' } = Astro.props;
+const commands = installCommands(tool, channel);
+const prefix = channel === 'beta' ? `${tool}-beta` : tool;
 const ways = [
   { system: 'linux', title: 'Linux' },
   { system: 'macos', title: 'Homebrew' },
@@ -17,7 +19,7 @@ const ways = [
 ---
 <Tabs label="Ways to install">
   {ways.map(({ system, title }) => (
-    <section id={`${tool}-${system}`} data-title={title}>
+    <section id={`${prefix}-${system}`} data-title={title}>
       <h3>{title}</h3>
       <Command code={commands[system]} />
     </section>

@@ -61,9 +61,24 @@ A copy of `catnet` installed this way reports its version as `dev`.
 
 ## Test the next version
 
-Release candidates come out before a final version so that people can try them. Homebrew, Scoop, and
-`@latest` never install one. When there is one, its commands and files are on the
-[install page](/install/).
+Release candidates come out before a final version so that people can try them. When there is one, its
+commands and files are on the [install page](/install/), with the same ways to install as the final version.
+
+In Homebrew and Scoop, the package is `catnet-beta`. It has the same command as `catnet`, so remove one
+before you install the other:
+
+```sh
+brew uninstall catnet
+brew install catnet-io/tap/catnet-beta
+```
+
+```powershell
+scoop uninstall catnet
+scoop install catnet-beta
+```
+
+`catnet-beta` moves to the final version when that comes out, and then to the next candidate. `catnet` and
+`@latest` never install a candidate.
 
 ## Shell completion
 

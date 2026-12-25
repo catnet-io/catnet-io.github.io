@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { toRelease } from '../../src/lib/releases.mjs';
+import { findCandidate, toRelease } from '../../src/lib/releases.mjs';
 import releases from '../../src/data/releases.json' with { type: 'json' };
 
 const sha = 'a'.repeat(64);
@@ -28,4 +28,20 @@ test('the stored releases cover every supported system', () => {
     assert.deepEqual(pairs, ['linux', 'macos', 'windows'].flatMap((os) => [`${os}/arm64`, `${os}/x86_64`]).sort());
     for (const file of releases[name].files) assert.match(file.sha256, /^[0-9a-f]{64}$/);
   }
+});
+
+const tagged = (tag_name, prerelease = true) => ({ tag_name, prerelease, draft: false });
+
+test('finds the newest release candidate ahead of the final release', () => {
+  const list = [tagged('v0.7.0-rc.2'), tagged('v0.7.0-rc.10'), tagged('v0.6.0-rc.3'), tagged('v0.6.0', false)];
+  assert.equal(findCandidate(list, 'v0.6.0').tag_name, 'v0.7.0-rc.10');
+});
+
+test('drops the candidate once its final version is out', () => {
+  assert.equal(findCandidate([tagged('v0.7.0', false), tagged('v0.7.0-rc.2')], 'v0.7.0'), undefined);
+});
+
+test('ignores drafts and tags that are not release candidates', () => {
+  const list = [{ ...tagged('v0.8.0-rc.1'), draft: true }, tagged('nightly')];
+  assert.equal(findCandidate(list, 'v0.6.0'), undefined);
 });

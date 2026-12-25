@@ -1,0 +1,24 @@
+---
+interface Props {
+  files: { name: string; url: string; os: string; arch: string; sha256: string }[];
+}
+const { files } = Astro.props;
+const systems = { linux: 'Linux', macos: 'macOS', windows: 'Windows' } as Record<string, string>;
+const processors = { x86_64: 'x86-64 (Intel, AMD)', arm64: 'ARM64' } as Record<string, string>;
+---
+<ul class="downloads wide">
+  {files.map((file) => (
+    <li>
+      <a href={file.url}>{systems[file.os]}, {processors[file.arch]}</a>
+      <code>{file.sha256}</code>
+    </li>
+  ))}
+</ul>
+<p class="soft">The code under each link is the SHA-256 checksum of the file.</p>
+<style>
+  .downloads { list-style: none; padding: 0; display: grid; gap: 0 48px; }
+  .downloads li { display: grid; gap: 4px; padding-block: 14px; border-top: 1px solid var(--line); }
+  .downloads a { font-weight: 650; justify-self: start; }
+  .downloads code { color: var(--ink-soft); font-size: 0.8125rem; overflow-wrap: anywhere; }
+  @media (min-width: 900px) { .downloads { grid-template-columns: 1fr 1fr; } }
+</style>

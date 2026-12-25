@@ -23,3 +23,6 @@ export function installCommands(tool) {
     go: `go install ${module}@latest`,
   };
 }
+
+/** Installs one exact version of catnet, because `@latest` never picks a release candidate. */
+export const candidateCommand = (version) => `go install ${PACKAGES.catnet.module}@v${version}`;

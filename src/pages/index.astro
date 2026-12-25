@@ -13,6 +13,7 @@ import jq from '../samples/scan-jq.txt?raw';
 import table from '../samples/scan-table.txt?raw';
 import tui from '../samples/tui-results.ans?raw';
 
+const { candidate } = releases.catnet;
 const exitCodes = [
   ['0', 'The scan finished.'],
   ['1', 'A target or a flag is wrong.'],
@@ -65,6 +66,9 @@ const pipeline = `catnet scan 192.168.10.0/27 --format json --quiet -o scan.json
           <a href="/docs/">Read the docs</a>
           <a href={`${GITHUB}/catnet`}>Source on GitHub</a>
         </div>
+        {candidate && (
+          <p class="soft">Version {candidate.version} is ready for testing. <a href="/install/#testing">Try it</a></p>
+        )}
       </div>
       <Image class="lynx" src={lynx} alt="The CatNet lynx, drawn as a network of connected points" widths={[420, 640, 819]} sizes="(min-width: 900px) 44vw, 70vw" loading="eager" fetchpriority="high" />
     </div>

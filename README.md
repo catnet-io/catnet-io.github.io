@@ -38,17 +38,20 @@ Changes go through a pull request to `main`. See the
 ## Content rules
 
 - Write in English, for someone who has never used CatNet.
-- Describe the **published** version. Do not document a flag before it is released.
+- Describe the latest **final** version. Name the version when you mention something that is only in a
+  release candidate.
 - Test every command before you add it.
 - Do not add analytics, external fonts, or scripts from other sites. The security policy blocks them.
 - Internal audits and plans go in the private `internal` repository, never here.
 
 ## When CatNet has a new release
 
-Versions, downloads, and checksums update by themselves once a day. To refresh them in the repository,
-run `npm run releases`. By hand, review:
+Versions, downloads, and checksums update by themselves once a day. A release candidate appears on the
+site while it is ahead of the final version. To refresh the data in the repository, run
+`npm run releases`. By hand, after a final version, review:
 
-1. `docs/cli.md`, `docs/output.md`, and `docs/limitations.md`.
+1. `docs/cli.md`, `docs/output.md`, `docs/limitations.md`, and `docs/recipes.md`. Search for the old
+   version, and for "0.7.0" notes about what is coming.
 2. The terminal samples. On Linux, as root, with `jq` and `tmux`:
 
    ```bash

@@ -23,3 +23,27 @@ export function toRelease(release, checksums) {
     files,
   };
 }
+
+const VERSION = /^v?(\d+)\.(\d+)\.(\d+)(?:-rc\.(\d+))?$/;
+
+/** Sort key of a version. A final version comes after its own release candidates. */
+function sortKey(tag) {
+  const match = tag.match(VERSION);
+  if (!match) return null;
+  const [, major, minor, patch, candidate] = match;
+  return [major, minor, patch, candidate ?? Infinity].map(Number);
+}
+
+function compare(a, b) {
+  const difference = a.findIndex((part, index) => part !== b[index]);
+  return difference === -1 ? 0 : a[difference] - b[difference];
+}
+
+/** The newest release candidate that is ahead of the final release, or undefined if there is none. */
+export function findCandidate(releases, finalTag) {
+  const final = sortKey(finalTag);
+  return releases
+    .filter(({ prerelease, draft, tag_name: tag }) => prerelease && !draft && sortKey(tag))
+    .filter(({ tag_name: tag }) => compare(sortKey(tag), final) > 0)
+    .sort((a, b) => compare(sortKey(b.tag_name), sortKey(a.tag_name)))[0];
+}

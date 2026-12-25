@@ -59,6 +59,12 @@ go install github.com/catnet-io/tui/cmd/catnet-tui@latest
 
 A copy of `catnet` installed this way reports its version as `dev`.
 
+## Test the next version
+
+Release candidates come out before a final version so that people can try them. Homebrew, Scoop, and
+`@latest` never install one. When there is one, its commands and files are on the
+[install page](/install/).
+
 ## Shell completion
 
 `catnet completion` prints a completion script for Bash, Zsh, Fish, or PowerShell. For Bash:

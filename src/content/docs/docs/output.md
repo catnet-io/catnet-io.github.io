@@ -77,7 +77,7 @@ Ports are separated by semicolons. A value that a spreadsheet could run as a for
 ## XML
 
 XML has the address, hostname, MAC address, and status of each host. It does not include ports. Use
-JSON or CSV when you need them.
+JSON or CSV when you need them. Version 0.7.0, [now in testing](/docs/install/#test-the-next-version), adds them.
 
 ## File permissions
 

@@ -46,7 +46,56 @@
         "arch": "x86_64",
         "sha256": "06e9b0378259feaaa7115572080472ee1f21f21e124130a5ffd959dc9aa15554"
       }
-    ]
+    ],
+    "candidate": {
+      "version": "0.7.0-rc.2",
+      "date": "2026-12-24",
+      "url": "https://github.com/catnet-io/catnet/releases/tag/v0.7.0-rc.2",
+      "files": [
+        {
+          "name": "catnet_Linux_arm64.tar.gz",
+          "url": "https://github.com/catnet-io/catnet/releases/download/v0.7.0-rc.2/catnet_Linux_arm64.tar.gz",
+          "os": "linux",
+          "arch": "arm64",
+          "sha256": "0535a3e3a17b2934789b27949bdfb096aaf0a22d4f941d4a8b18c5032ded24f0"
+        },
+        {
+          "name": "catnet_Linux_x86_64.tar.gz",
+          "url": "https://github.com/catnet-io/catnet/releases/download/v0.7.0-rc.2/catnet_Linux_x86_64.tar.gz",
+          "os": "linux",
+          "arch": "x86_64",
+          "sha256": "b57257a49b2d8a48fdbb76d21e16c0ceafd06279bc48b49614c107d8752fd838"
+        },
+        {
+          "name": "catnet_Darwin_arm64.tar.gz",
+          "url": "https://github.com/catnet-io/catnet/releases/download/v0.7.0-rc.2/catnet_Darwin_arm64.tar.gz",
+          "os": "macos",
+          "arch": "arm64",
+          "sha256": "364c0eebb2b679c7323d729eec6c7412fdd011b68ca628934a847106807d8795"
+        },
+        {
+          "name": "catnet_Darwin_x86_64.tar.gz",
+          "url": "https://github.com/catnet-io/catnet/releases/download/v0.7.0-rc.2/catnet_Darwin_x86_64.tar.gz",
+          "os": "macos",
+          "arch": "x86_64",
+          "sha256": "94bc73a0e93bbfde7007c484f3ea5d2b5161ac7a8438e2aef5acf127310a4c7c"
+        },
+        {
+          "name": "catnet_Windows_arm64.zip",
+          "url": "https://github.com/catnet-io/catnet/releases/download/v0.7.0-rc.2/catnet_Windows_arm64.zip",
+          "os": "windows",
+          "arch": "arm64",
+          "sha256": "8ac749368a8bfd5e36d5ce5e27b6775e293164577ee16ebb5eca506af81b7234"
+        },
+        {
+          "name": "catnet_Windows_x86_64.zip",
+          "url": "https://github.com/catnet-io/catnet/releases/download/v0.7.0-rc.2/catnet_Windows_x86_64.zip",
+          "os": "windows",
+          "arch": "x86_64",
+          "sha256": "35d1f5903dd731fd05207b5c2f196fa7c2c55d80ec329d1d737a42dd83158496"
+        }
+      ]
+    }
   },
   "tui": {
     "version": "0.2.0",
@@ -95,6 +144,7 @@
         "arch": "x86_64",
         "sha256": "95457bc528d3bdd1033f175bc6d4dedbee90b6668cbc648a097c14ec3aba3c5b"
       }
-    ]
+    ],
+    "candidate": null
   }
 }

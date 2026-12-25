@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { findCandidate, toRelease } from '../../src/lib/releases.mjs';
+import { installCommands } from '../../src/lib/install.mjs';
 import releases from '../../src/data/releases.json' with { type: 'json' };
 
 const sha = 'a'.repeat(64);
@@ -44,4 +45,20 @@ test('drops the candidate once its final version is out', () => {
 test('ignores drafts and tags that are not release candidates', () => {
   const list = [{ ...tagged('v0.8.0-rc.1'), draft: true }, tagged('nightly')];
   assert.equal(findCandidate(list, 'v0.6.0'), undefined);
+});
+
+test('the beta has the same ways to install as the final version', { skip: !releases.catnet.candidate }, () => {
+  const stable = installCommands('catnet');
+  const beta = installCommands('catnet', 'beta');
+  const { version } = releases.catnet.candidate;
+  assert.deepEqual(Object.keys(beta), Object.keys(stable));
+  assert.match(stable.macos, /\/catnet$/);
+  assert.match(beta.macos, /\/catnet-beta$/);
+  assert.match(beta.windows, /install catnet-beta$/);
+  assert.ok(beta.go.endsWith(`@v${version}`));
+  assert.ok(beta.linux.includes(`/v${version}/`));
+});
+
+test('a tool without a candidate has no beta commands', { skip: Boolean(releases.tui.candidate) }, () => {
+  assert.equal(installCommands('tui', 'beta'), undefined);
 });

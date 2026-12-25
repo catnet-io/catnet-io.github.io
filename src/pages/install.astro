@@ -1,11 +1,9 @@
 ---
 import { GITHUB } from '../../site.config.mjs';
-import Command from '../components/Command.astro';
 import Downloads from '../components/Downloads.astro';
 import InstallTabs from '../components/InstallTabs.astro';
 import releases from '../data/releases.json';
 import Page from '../layouts/Page.astro';
-import { candidateCommand } from '../lib/install.mjs';
 
 const tools = [
   { id: 'command-line', name: 'catnet', about: 'The command line program. Start here.', tool: 'catnet' as const },
@@ -48,11 +46,13 @@ const date = (iso: string) =>
         <h2>Test catnet {candidate.version}</h2>
         <p class="soft">
           A release candidate for the next version, released on {date(candidate.date)}. Use it to try what
-          is new, and keep {releases.catnet.version} for work you depend on. Homebrew and Scoop do not
-          have it. <a href={candidate.url}>Release notes</a>
+          is new, and keep {releases.catnet.version} for work you depend on. <a href={candidate.url}>Release notes</a>
         </p>
-        <h3>With Go</h3>
-        <div class="wide"><Command code={candidateCommand(candidate.version)} /></div>
+        <p class="soft">
+          With Homebrew or Scoop, uninstall <code>catnet</code> first, because both packages have the same
+          command. <code>catnet-beta</code> moves to the final version when that comes out.
+        </p>
+        <div class="wide"><InstallTabs tool="catnet" channel="beta" /></div>
         <h3>Downloads</h3>
         <Downloads files={candidate.files} />
         <p><a href={`${GITHUB}/catnet/issues/new`}>Report a problem</a></p>
